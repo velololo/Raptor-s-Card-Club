@@ -1,0 +1,11 @@
+{
+  "display_name": "Raptor's Card Club",
+  "loading_order": 50,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "The Raptor Conspiracy",
+  "version": "1.0.0",
+  "auto_update": false
+}

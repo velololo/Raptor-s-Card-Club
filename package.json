@@ -1,0 +1,10 @@
+{
+  "name": "raptors-card-club",
+  "version": "1.0.0",
+  "author": "The Raptor Conspiracy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-isolation=none tests/*.test.mjs"
+  }
+}

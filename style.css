@@ -1,0 +1,20 @@
+#rcc-launch {
+  position: fixed;
+  inset: auto max(12px, env(safe-area-inset-right)) calc(112px + env(safe-area-inset-bottom)) auto;
+  z-index: 999;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #d6bd91;
+  background: #14281f;
+  box-shadow:
+    0 4px 16px #0006,
+    inset 0 0 0 3px #14281f,
+    inset 0 0 0 4px #d6bd9180;
+  font:
+    26px/1 Georgia,
+    serif;
+  color: #efd6ab;
+  cursor: pointer;
+}
