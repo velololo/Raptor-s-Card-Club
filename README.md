@@ -2,7 +2,7 @@
 
 **The Raptor Conspiracy** · Карточный клуб для SillyTavern. Можно играть сразу после загрузки интерфейса. Все решения соперников, раздачи и расчёты выполняются в браузере.
 
-[Скачать ZIP версии 1.0.0](https://github.com/velololo/Raptor-s-Card-Club/releases/download/v1.0.0/RaptorsCardClub-v1.0.0.zip) · [Все релизы](https://github.com/velololo/Raptor-s-Card-Club/releases)
+[Скачать ZIP версии 1.0.0](https://raw.githubusercontent.com/velololo/Raptor-s-Card-Club/downloads/RaptorsCardClub-v1.0.0.zip) · [Все релизы](https://github.com/velololo/Raptor-s-Card-Club/releases)
 
 ![Главное меню Raptor's Card Club](docs/club.png)
 
