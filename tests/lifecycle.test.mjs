@@ -1,14 +1,26 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Registry } from '../core/registry.mjs'
+import { readFileSync } from 'node:fs'
+import { registry, createClub } from '../club.js'
 import { Storage } from '../core/storage.mjs'
-import { durak } from '../games/durak/ui.js'
-import { poker } from '../games/poker/ui.js'
 import { twentyOne } from '../games/twenty-one/ui.js'
 import { heuristic, view, start } from '../games/durak/engine.mjs'
 import { Scheduler } from '../core/scheduler.mjs'
 import { cleanTheme, presets } from '../core/themes.mjs'
-const registry = new Registry().add(durak).add(twentyOne).add(poker)
+
+test('manifest entry, lifecycle hooks and production registry load with exact paths', async () => {
+  const manifest = JSON.parse(readFileSync(new URL('../manifest.json', import.meta.url)))
+  const entry = await import('../' + manifest.js)
+  for (const hook of ['activate', 'enable', 'disable', 'delete']) {
+    assert.equal(typeof entry[manifest.hooks[hook]], 'function')
+  }
+  assert.equal(typeof createClub, 'function')
+  assert.deepEqual(
+    [...registry.modes.keys()],
+    ['durak.throw-in', 'durak.transfer', 'poker.holdem', 'twenty-one.blackjack', 'twenty-one.ochko'],
+  )
+})
+
 function storage() {
   const values = new Map()
   return new Storage({ getItem: (k) => values.get(k) ?? null, setItem: (k, v) => values.set(k, v) })

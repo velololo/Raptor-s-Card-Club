@@ -6,6 +6,12 @@
   "js": "index.js",
   "css": "style.css",
   "author": "The Raptor Conspiracy",
-  "version": "1.0.0",
-  "auto_update": false
+  "version": "1.0.1",
+  "auto_update": false,
+  "hooks": {
+    "activate": "activate",
+    "enable": "activate",
+    "disable": "deactivate",
+    "delete": "deactivate"
+  }
 }
