@@ -61,6 +61,15 @@ function convert(old, registry) {
   }
   return { state, mode }
 }
+// Earlier versions persisted the first opponent's default with the setup.
+// Only reset that field for future games. Keep played hands and their logs intact.
+function neutralSetup(config) {
+  if (config?.name1 !== 'Леон') return config
+  const setup = { ...config }
+  delete setup.name1
+  return setup
+}
+
 export function migrate(store, registry) {
   const warnings = []
   function copy(key, run) {
@@ -85,9 +94,22 @@ export function migrate(store, registry) {
     const { mode, state } = convert(old, registry)
     const row = store.load(mode)
     if (!row.rev) {
-      store.write('settings.' + mode.key, state.config)
+      store.write('settings.' + mode.key, neutralSetup(state.config))
       store.write(mode.key, { ...row, rev: 1, state })
     }
   })
+  try {
+    const marker = 'migration.durak.neutralNames'
+    if (!store.read(marker, false)) {
+      for (const key of ['settings.durak.throw-in', 'settings.durak.transfer']) {
+        const previous = store.read(key, null)
+        const setup = neutralSetup(previous)
+        if (setup !== previous) store.write(key, setup)
+      }
+      store.write(marker, true)
+    }
+  } catch {
+    warnings.push('Не удалось обновить стандартное имя соперника.')
+  }
   return warnings
 }

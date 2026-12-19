@@ -20,7 +20,7 @@ for (const deck of [24, 36, 52])
             players,
             rules,
             finish,
-            names: ['Вы', 'Леон', 'Игрок 3', 'Игрок 4'],
+            names: ['Вы', 'Игрок 2', 'Игрок 3', 'Игрок 4'],
             mode: 'offline',
             difficulty: 'hard',
             speed: 350,

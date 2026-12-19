@@ -53,3 +53,24 @@ test('unrelated and damaged saves skipped', () => {
   bad.data.set('st-durak-v1', '{')
   assert.equal(migrate(bad.db, registry).length, 1)
 })
+
+test('neutral Durak opponent defaults and one-time cleanup of saved setups', () => {
+  const { db } = fixture('other')
+  const mode = registry.get('durak.throw-in')
+  const key = 'settings.' + mode.key
+  const old = mode.settings({ name1: 'Леон', name2: 'Анна' })
+  const saved = mode.create(old)
+  db.commit(mode, db.load(mode), saved)
+  db.write(key, old)
+  db.write('settings.durak.transfer', { name1: 'Ирина' })
+  assert.deepEqual(migrate(db, registry), [])
+  for (const m of registry.modes.values()) {
+    assert.deepEqual(m.create({ players: 4 }).game.cfg.names, ['Вы', 'Игрок 2', 'Игрок 3', 'Игрок 4'])
+  }
+  assert.deepEqual(mode.settings(db.read(key)), { ...old, name1: 'Игрок 2' })
+  assert.equal(db.read('settings.durak.transfer').name1, 'Ирина')
+  assert.deepEqual(db.load(mode).state, saved)
+  db.write(key, old)
+  migrate(db, registry)
+  assert.deepEqual(db.read(key), old)
+})

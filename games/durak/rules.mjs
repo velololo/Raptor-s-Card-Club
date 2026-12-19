@@ -2,7 +2,7 @@ import { check, integer } from '../../core/cards.mjs'
 import { difficulty } from '../../core/registry.mjs'
 import { start, legal, step, view, cards, clone, suit } from './engine.mjs'
 
-const names = ['Вы', 'Леон', 'Игрок 3', 'Игрок 4']
+const names = ['Вы', 'Игрок 2', 'Игрок 3', 'Игрок 4']
 const fields = [
   { key: 'deck', label: 'Колода', options: [24, 36, 52], initial: 36 },
   { key: 'players', label: 'За столом', options: [2, 3, 4], initial: 2 },
